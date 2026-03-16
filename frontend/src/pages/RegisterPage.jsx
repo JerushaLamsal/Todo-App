@@ -27,25 +27,37 @@ const RegisterPage = () => {
 
         {error && <p className="error-text">{error}</p>}
 
+        <label htmlFor="register-name">Full name</label>
         <input
+          id="register-name"
+          name="name"
           type="text"
-          placeholder="Full name"
+          placeholder="Your full name"
+          autoComplete="name"
           value={form.name}
           onChange={(event) => setForm((prev) => ({ ...prev, name: event.target.value }))}
           required
         />
 
+        <label htmlFor="register-email">Email</label>
         <input
+          id="register-email"
+          name="email"
           type="email"
-          placeholder="Email"
+          placeholder="you@example.com"
+          autoComplete="email"
           value={form.email}
           onChange={(event) => setForm((prev) => ({ ...prev, email: event.target.value }))}
           required
         />
 
+        <label htmlFor="register-password">Password</label>
         <input
+          id="register-password"
+          name="password"
           type="password"
-          placeholder="Password"
+          placeholder="Create a password"
+          autoComplete="new-password"
           value={form.password}
           onChange={(event) => setForm((prev) => ({ ...prev, password: event.target.value }))}
           required

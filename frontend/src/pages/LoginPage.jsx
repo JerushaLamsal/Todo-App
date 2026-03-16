@@ -27,17 +27,25 @@ const LoginPage = () => {
 
         {error && <p className="error-text">{error}</p>}
 
+        <label htmlFor="login-email">Email</label>
         <input
+          id="login-email"
+          name="email"
           type="email"
-          placeholder="Email"
+          placeholder="you@example.com"
+          autoComplete="email"
           value={form.email}
           onChange={(event) => setForm((prev) => ({ ...prev, email: event.target.value }))}
           required
         />
 
+        <label htmlFor="login-password">Password</label>
         <input
+          id="login-password"
+          name="password"
           type="password"
-          placeholder="Password"
+          placeholder="Enter your password"
+          autoComplete="current-password"
           value={form.password}
           onChange={(event) => setForm((prev) => ({ ...prev, password: event.target.value }))}
           required
